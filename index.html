@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spoonful — seasonal recipes with zero fuss, a smart shopping list and dinner sorted in minutes.">
+  <title>Spoonful — What are we cooking today?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8502a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23fffbf3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f4b83f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="Spoonful home">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 36 36">
+          <path d="M13 7c-3.6 2-5.6 5.4-5.6 9.4 0 3.4 1.8 5.8 4.3 6.6v6.5a2.3 2.3 0 0 0 4.6 0V7.8C16.3 6.6 14.7 6.3 13 7Z" fill="#fff7e8"/>
+          <circle cx="13" cy="12.5" r="2.6" fill="#fff7e8" opacity=".55"/>
+          <path d="M24.5 8c3 1.8 4.8 5 4.8 8.9 0 3.2-1.6 5.5-3.8 6.3v6.2a2.1 2.1 0 0 1-4.2 0v-6.2c-2.2-.8-3.8-3.1-3.8-6.3 0-3.9 1.8-7.1 4.8-8.9Z" fill="#f4b83f" transform="rotate(14 23 18)" opacity=".95"/>
+        </svg>
+      </span>
+      <span class="brand-name">Spoonful<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="#recipes">Recipes</a>
+      <a href="#kitchen-notes">Kitchen notes</a>
+      <a href="#tonight">Tonight's dinner</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="list-btn" id="open-list" type="button" aria-label="Open shopping list">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9h16l-1.4 9.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 9Z"/>
+          <path d="M8.5 9 12 3.5 15.5 9M9.5 13v3.5M14.5 13v3.5"/>
+        </svg>
+        <span class="list-label">Shopping list</span>
+        <span class="count-badge" id="list-count">0</span>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow-pill reveal"><span aria-hidden="true">✦</span> Seasonal recipes · zero fuss</p>
+          <h1 class="hero-title reveal">
+            What are we
+            <span class="hero-highlight">cooking
+              <svg class="squiggle" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 16 C 46 2, 82 24, 124 12 S 204 4, 244 16 S 280 12, 296 8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            today?
+          </h1>
+          <p class="hero-lead reveal">Weeknight-friendly recipes with big flavour and short ingredient lists. Search by dish or whatever's rattling around your fridge — we'll handle the rest.</p>
+
+          <form class="hero-search reveal" id="hero-search-form" role="search" novalidate>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <label class="sr-only" for="hero-search">Search recipes or ingredients</label>
+            <input type="search" id="hero-search" placeholder="Try “lemon”, “pasta” or “30 minutes”…" autocomplete="off">
+            <button class="btn btn-tomato hero-search-btn" type="submit">Find recipes</button>
+          </form>
+
+          <div class="quick-row reveal">
+            <span class="quick-label">Popular right now:</span>
+            <div class="quick-chips">
+              <button class="quick-chip" type="button" data-quick-category="Pasta &amp; noodles">Pasta</button>
+              <button class="quick-chip" type="button" data-quick-category="Bowls &amp; salads">Bowls</button>
+              <button class="quick-chip" type="button" data-quick-category="Breakfast &amp; brunch">Breakfast</button>
+              <button class="quick-chip" type="button" data-quick-category="Sweet things">Something sweet</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-collage reveal" aria-hidden="true">
+          <div class="collage-blob"></div>
+          <svg class="collage-plate" viewBox="0 0 460 460" role="presentation">
+            <defs>
+              <clipPath id="pasta-clip"><circle cx="230" cy="230" r="132"/></clipPath>
+            </defs>
+            <circle cx="230" cy="230" r="212" fill="#fffaf0" stroke="#31221b" stroke-width="6"/>
+            <circle cx="230" cy="230" r="187" fill="none" stroke="#31221b" stroke-width="2.5" stroke-dasharray="3 13" opacity=".3"/>
+            <circle cx="230" cy="230" r="166" fill="#fff2dd" stroke="#31221b" stroke-width="3"/>
+            <circle cx="230" cy="230" r="138" fill="#e8502a"/>
+
+            <g clip-path="url(#pasta-clip)" fill="none" stroke-linecap="round">
+              <path d="M96 242 C 96 142, 372 128, 366 236 C 360 336, 138 344, 132 246 C 128 174, 314 158, 326 234 C 334 288, 214 300, 186 252 C 168 222, 216 196, 252 210 C 274 220, 270 246, 246 250" stroke="#c93f1c" stroke-width="28"/>
+              <path d="M96 242 C 96 142, 372 128, 366 236 C 360 336, 138 344, 132 246 C 128 174, 314 158, 326 234 C 334 288, 214 300, 186 252 C 168 222, 216 196, 252 210 C 274 220, 270 246, 246 250" stroke="#f4b83f" stroke-width="20"/>
+              <path d="M96 242 C 96 142, 372 128, 366 236 C 360 336, 138 344, 132 246 C 128 174, 314 158, 326 234 C 334 288, 214 300, 186 252 C 168 222, 216 196, 252 210 C 274 220, 270 246, 246 250" stroke="#ffe29a" stroke-width="5" opacity=".85"/>
+              <path d="M118 300 C 160 372, 350 352, 376 262" stroke="#c93f1c" stroke-width="24"/>
+              <path d="M118 300 C 160 372, 350 352, 376 262" stroke="#f4b83f" stroke-width="17"/>
+              <path d="M118 300 C 160 372, 350 352, 376 262" stroke="#ffe29a" stroke-width="4" opacity=".8"/>
+              <path d="M104 168 C 148 104, 300 96, 356 166" stroke="#c93f1c" stroke-width="24"/>
+              <path d="M104 168 C 148 104, 300 96, 356 166" stroke="#f4b83f" stroke-width="17"/>
+              <path d="M104 168 C 148 104, 300 96, 356 166" stroke="#ffe29a" stroke-width="4" opacity=".8"/>
+            </g>
+
+            <!-- Parmesan shavings -->
+            <g fill="#fff1c9" stroke="#c99b45" stroke-width="2.5">
+              <rect x="150" y="190" width="42" height="14" rx="7" transform="rotate(-24 150 190)"/>
+              <rect x="278" y="248" width="46" height="14" rx="7" transform="rotate(18 278 248)"/>
+              <rect x="196" y="286" width="36" height="12" rx="6" transform="rotate(-8 196 286)"/>
+              <rect x="240" y="154" width="34" height="12" rx="6" transform="rotate(32 240 154)"/>
+            </g>
+
+            <!-- Basil leaves -->
+            <g>
+              <g transform="rotate(-28 190 232)">
+                <ellipse cx="190" cy="232" rx="34" ry="17" fill="#2e6a43" stroke="#1b4229" stroke-width="4"/>
+                <path d="M160 232 H220" stroke="#1b4229" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <g transform="rotate(36 288 196)">
+                <ellipse cx="288" cy="196" rx="30" ry="15" fill="#397c50" stroke="#1b4229" stroke-width="4"/>
+                <path d="M262 196 H314" stroke="#1b4229" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <g transform="rotate(64 250 286)">
+                <ellipse cx="250" cy="286" rx="28" ry="14" fill="#2e6a43" stroke="#1b4229" stroke-width="4"/>
+                <path d="M226 286 H274" stroke="#1b4229" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <g transform="rotate(-58 318 284)">
+                <ellipse cx="318" cy="284" rx="24" ry="12" fill="#397c50" stroke="#1b4229" stroke-width="4"/>
+                <path d="M297 284 H339" stroke="#1b4229" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- Cherry tomatoes -->
+            <g stroke="#31221b" stroke-width="5">
+              <circle cx="146" cy="160" r="26" fill="#e8502a"/>
+              <circle cx="318" cy="322" r="24" fill="#e8502a"/>
+              <circle cx="336" cy="150" r="20" fill="#f0653c"/>
+            </g>
+            <g fill="#ff9d7c">
+              <circle cx="138" cy="151" r="6"/>
+              <circle cx="311" cy="314" r="5.5"/>
+              <circle cx="330" cy="143" r="4.5"/>
+            </g>
+            <g fill="#2e6a43">
+              <path d="M146 140 l7 8 -4 9 -7 -7 -8 5 3 -10 Z"/>
+              <path d="M318 302 l7 8 -4 9 -7 -7 -8 5 3 -10 Z"/>
+            </g>
+
+            <!-- Chilli + pepper flecks -->
+            <g fill="#7c2b16">
+              <circle cx="208" cy="176" r="3.2"/><circle cx="232" cy="264" r="3"/><circle cx="282" cy="224" r="3.4"/>
+              <circle cx="166" cy="266" r="2.8"/><circle cx="304" cy="268" r="2.6"/><circle cx="248" cy="196" r="2.4"/>
+            </g>
+            <g fill="#f4b83f">
+              <circle cx="222" cy="200" r="2.6"/><circle cx="186" cy="214" r="2.2"/><circle cx="262" cy="240" r="2.4"/>
+            </g>
+          </svg>
+
+          <div class="float-card card-rating">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span><strong>4.9</strong> from 2,400 home cooks</span>
+          </div>
+          <div class="float-card card-recipe">
+            <span class="mini-emoji" aria-hidden="true">🍋</span>
+            <span>
+              <strong>Lemon butter pasta</strong>
+              <small>20 min · 4 servings</small>
+            </span>
+          </div>
+          <span class="float-chip chip-basil">🌿 Fresh &amp; herby</span>
+          <span class="doodle doodle-one">✦</span>
+          <span class="doodle doodle-two">✷</span>
+          <span class="doodle doodle-three">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RECIPES ================= -->
+    <section class="section recipes" id="recipes">
+      <div class="recipe-head reveal">
+        <div>
+          <p class="eyebrow"><span>01</span> The recipe box</p>
+          <h2>Good food,<br><em>no drama.</em></h2>
+        </div>
+        <div class="recipe-head-side">
+          <p>Ten tested favourites for busy nights, slow Sundays and everything in between. Pick a mood, raid the fridge, get cooking.</p>
+          <button class="btn btn-mustard" id="surprise-btn" type="button"><span aria-hidden="true">🎲</span> Surprise me</button>
+        </div>
+      </div>
+
+      <div class="category-tabs reveal" id="category-tabs" role="group" aria-label="Filter recipes by category"></div>
+
+      <div class="recipe-toolbar reveal">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <label class="sr-only" for="recipe-search">Search recipes</label>
+          <input type="search" id="recipe-search" placeholder="Search recipes or ingredients…" autocomplete="off">
+        </div>
+        <div class="select-wrap">
+          <label class="sr-only" for="time-filter">Filter by time</label>
+          <select id="time-filter">
+            <option value="any">Any time</option>
+            <option value="20">20 min or less</option>
+            <option value="30">30 min or less</option>
+          </select>
+        </div>
+        <div class="select-wrap">
+          <label class="sr-only" for="diet-filter">Filter by diet</label>
+          <select id="diet-filter">
+            <option value="all">All diets</option>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Vegan">Vegan</option>
+            <option value="Pescatarian">Pescatarian</option>
+          </select>
+        </div>
+        <button class="saved-filter" id="saved-filter" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.8 7 4.8c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.5 3.2 4.3 6.5-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>
+          Saved <span id="saved-total">0</span>
+        </button>
+      </div>
+
+      <div class="results-row reveal">
+        <p class="results-count" id="recipe-count" aria-live="polite">Showing 10 recipes</p>
+        <button class="reset-inline" id="reset-recipes" type="button" hidden>Reset filters ✕</button>
+      </div>
+
+      <div class="recipe-grid" id="recipe-grid"></div>
+
+      <div class="empty-state" id="recipe-empty" hidden>
+        <div class="empty-plate" aria-hidden="true">🍽️</div>
+        <h3>Nothing on the menu for that combo.</h3>
+        <p>Try a different ingredient or loosen a filter — there's always something good hiding in the recipe box.</p>
+        <button class="btn btn-tomato" id="empty-reset" type="button">Clear all filters</button>
+      </div>
+    </section>
+
+    <!-- ================= KITCHEN NOTES ================= -->
+    <section class="kitchen-notes" id="kitchen-notes">
+      <div class="notes-inner">
+        <div class="notes-head reveal">
+          <div>
+            <p class="eyebrow eyebrow-light"><span>02</span> Kitchen notes</p>
+            <h2>Three rules we<br><em>swear</em> by.</h2>
+          </div>
+          <p class="notes-lead">Nothing chef-y, nothing fussy. Just the small habits that make everyday cooking taste like you meant it.</p>
+        </div>
+
+        <div class="note-grid">
+          <article class="note-card reveal">
+            <span class="note-num">01</span>
+            <div class="note-icon" aria-hidden="true">🧂</div>
+            <h3>Salt like the sea.</h3>
+            <p>Pasta water should taste like a well-seasoned soup. It's the only chance your noodles get to be seasoned from the inside out, so don't be shy with it.</p>
+          </article>
+          <article class="note-card reveal">
+            <span class="note-num">02</span>
+            <div class="note-icon" aria-hidden="true">💧</div>
+            <h3>Save that starchy water.</h3>
+            <p>A splash of pasta water turns butter, oil and cheese into a glossy sauce that hugs every strand. Keep a mugful before you drain — you'll thank yourself.</p>
+          </article>
+          <article class="note-card reveal">
+            <span class="note-num">03</span>
+            <div class="note-icon" aria-hidden="true">🍋</div>
+            <h3>Finish with something bright.</h3>
+            <p>Season in layers as you go, then wake everything up at the end with a squeeze of lemon, a handful of herbs or a crack of black pepper. Taste before you plate.</p>
+          </article>
+        </div>
+
+        <div class="pantry-band reveal">
+          <div class="pantry-title">
+            <span class="pantry-kicker">The shortlist</span>
+            <h3>Six things we always keep in.</h3>
+          </div>
+          <ul class="pantry-list">
+            <li><span aria-hidden="true">🫒</span> Good olive oil</li>
+            <li><span aria-hidden="true">🧄</span> Garlic</li>
+            <li><span aria-hidden="true">🍋</span> Lemons</li>
+            <li><span aria-hidden="true">🍝</span> One good pasta</li>
+            <li><span aria-hidden="true">🫘</span> A tin of white beans</li>
+            <li><span aria-hidden="true">🧀</span> Parmesan (or nutritional yeast)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TONIGHT CTA ================= -->
+    <section class="tonight" id="tonight">
+      <div class="tonight-card reveal">
+        <div class="tonight-copy">
+          <p class="eyebrow"><span>03</span> Decision fatigue, solved</p>
+          <h2>Dinner is a<br>button <em>away.</em></h2>
+          <p>Not sure what you fancy? Let us pick. One tap, one recipe, zero takeaway menus.</p>
+          <div class="tonight-actions">
+            <button class="btn btn-tomato btn-big" id="tonight-surprise" type="button"><span aria-hidden="true">🎲</span> Pick my dinner</button>
+            <a class="btn btn-outline-ink btn-big" href="#recipes">Browse all recipes</a>
+          </div>
+        </div>
+        <div class="tonight-art" aria-hidden="true">
+          <div class="orbit-plate plate-one">🍝</div>
+          <div class="orbit-plate plate-two">🥞</div>
+          <div class="orbit-plate plate-three">🥗</div>
+          <div class="orbit-plate plate-four">🍪</div>
+          <span class="orbit-spark spark-a">✦</span>
+          <span class="orbit-spark spark-b">✷</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Spoonful home">
+          <span class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 36 36">
+              <path d="M13 7c-3.6 2-5.6 5.4-5.6 9.4 0 3.4 1.8 5.8 4.3 6.6v6.5a2.3 2.3 0 0 0 4.6 0V7.8C16.3 6.6 14.7 6.3 13 7Z" fill="#fff7e8"/>
+              <circle cx="13" cy="12.5" r="2.6" fill="#fff7e8" opacity=".55"/>
+              <path d="M24.5 8c3 1.8 4.8 5 4.8 8.9 0 3.2-1.6 5.5-3.8 6.3v6.2a2.1 2.1 0 0 1-4.2 0v-6.2c-2.2-.8-3.8-3.1-3.8-6.3 0-3.9 1.8-7.1 4.8-8.9Z" fill="#f4b83f" transform="rotate(14 23 18)" opacity=".95"/>
+            </svg>
+          </span>
+          <span class="brand-name">Spoonful<span class="brand-dot">.</span></span>
+        </a>
+        <p>Seasonal recipes, sensible shortcuts and a shopping list that actually gets used. Made with butter and good intentions.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Spoonful on Instagram">Instagram ↗</a>
+          <a href="#" aria-label="Spoonful on Pinterest">Pinterest ↗</a>
+          <a href="#" aria-label="Spoonful on YouTube">YouTube ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Cook</h4>
+        <a href="#recipes">All recipes</a>
+        <a href="#recipes">Weeknight dinners</a>
+        <a href="#recipes">Breakfast &amp; brunch</a>
+        <a href="#recipes">Something sweet</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Good to know</h4>
+        <a href="#kitchen-notes">Kitchen notes</a>
+        <a href="#kitchen-notes">Pantry shortlist</a>
+        <a href="#tonight">Pick my dinner</a>
+        <button class="footer-link-btn" id="footer-open-list" type="button">Shopping list</button>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h4>Say hello</h4>
+        <p>Test kitchen &amp; recipe questions,<br>answered with a snack in hand.</p>
+        <a href="mailto:hello@spoonful.cooking">hello@spoonful.cooking</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Spoonful Kitchen Co.</span>
+      <span>Recipes tested by real people with real appetites.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ================= SHOPPING LIST DRAWER ================= -->
+  <div class="drawer-backdrop" id="list-backdrop" aria-hidden="true"></div>
+  <aside class="list-drawer" id="list-drawer" role="dialog" aria-modal="true" aria-labelledby="list-title" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow"><span>✦</span> Market run</p>
+        <h2 id="list-title">Shopping list</h2>
+        <p class="drawer-sub" id="list-progress">0 items</p>
+      </div>
+      <button class="icon-btn" id="close-list" type="button" aria-label="Close shopping list">✕</button>
+    </div>
+
+    <div class="drawer-body" id="list-body"></div>
+
+    <form class="manual-add" id="manual-add-form">
+      <label class="sr-only" for="manual-item">Add an item to the list</label>
+      <input type="text" id="manual-item" placeholder="Add an item, e.g. oat milk" autocomplete="off">
+      <button type="submit" aria-label="Add item">+</button>
+    </form>
+
+    <div class="drawer-foot">
+      <button class="text-btn" id="copy-list" type="button">Copy list</button>
+      <button class="text-btn text-btn-muted" id="clear-list" type="button">Clear all</button>
+    </div>
+  </aside>
+
+  <!-- ================= RECIPE DIALOG ================= -->
+  <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="recipe-dialog-title">
+    <button class="dialog-close" id="recipe-dialog-close" type="button" aria-label="Close recipe">✕</button>
+    <div class="recipe-dialog-grid">
+      <aside class="recipe-dialog-side" id="recipe-dialog-side">
+        <span class="visual-pattern" aria-hidden="true"></span>
+        <span class="side-label" id="recipe-dialog-side-label">Spoonful recipe box</span>
+        <div class="dialog-plate" id="recipe-dialog-plate" aria-hidden="true"></div>
+        <p class="side-note" id="recipe-dialog-side-note"></p>
+      </aside>
+
+      <div class="recipe-dialog-main">
+        <p class="eyebrow" id="recipe-dialog-cat"></p>
+        <h2 id="recipe-dialog-title"></h2>
+        <p class="recipe-dialog-desc" id="recipe-dialog-desc"></p>
+        <div class="dialog-meta" id="recipe-dialog-meta"></div>
+        <div class="dialog-tags" id="recipe-dialog-tags"></div>
+
+        <div class="ingredients-head">
+          <h3>Ingredients</h3>
+          <div class="servings-control" aria-label="Adjust servings">
+            <button type="button" id="servings-minus" aria-label="Decrease servings">−</button>
+            <span id="servings-value" aria-live="polite">4 servings</span>
+            <button type="button" id="servings-plus" aria-label="Increase servings">+</button>
+          </div>
+        </div>
+        <ul class="ingredient-list" id="ingredient-list"></ul>
+
+        <h3 class="method-title">Method</h3>
+        <ol class="step-list" id="step-list"></ol>
+
+        <div class="chef-tip">
+          <span class="chef-tip-icon" aria-hidden="true">💡</span>
+          <div>
+            <strong>Chef's tip</strong>
+            <p id="recipe-dialog-tip"></p>
+          </div>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="btn btn-tomato" id="add-to-list" type="button">Add to shopping list <span aria-hidden="true">→</span></button>
+          <button class="btn btn-outline-ink" id="dialog-save" type="button" aria-pressed="false">Save recipe ♡</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
